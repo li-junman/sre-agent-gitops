@@ -21,6 +21,13 @@ spec:
         image: ollama/ollama:latest
         ports:
         - containerPort: 11434
+        command: ["/bin/sh", "-c"]
+        args:
+          - |
+            ollama serve &
+            sleep 5
+            ollama pull qwen:0.5b
+            wait
 ---
 apiVersion: v1
 kind: Service
